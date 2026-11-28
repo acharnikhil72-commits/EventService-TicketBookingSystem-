@@ -10,7 +10,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Table("Movie")
+@Table("movies")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
