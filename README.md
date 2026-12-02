@@ -54,4 +54,33 @@ docker exec -it cassandra-db cqlsh
 ```
 cqlsh> DESC KEYSPACES;
 ```
+
+
+
+
+## Configuration
+ 
+Add the following to `src/main/resources/application.properties`:
+ 
+```properties
+spring.cassandra.contact-points=localhost:9042
+spring.cassandra.local-datacenter=datacenter1
+spring.cassandra.keyspace-name=springboot_db
+spring.cassandra.schema-action=create_if_not_exists
+```
+ 
+Equivalent `application.yml`:
+ 
+```yaml
+spring:
+  cassandra:
+    contact-points: localhost:9042
+    local-datacenter: datacenter1
+    keyspace-name: springboot_db
+    schema-action: create_if_not_exists
+```
+ 
+### Notes
+ 
+- **Datacenter:** A datacenter is a logical group of Cassandra nodes. The Docker image names it `datacenter1` by default.
  
