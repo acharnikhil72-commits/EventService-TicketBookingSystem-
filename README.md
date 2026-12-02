@@ -11,18 +11,30 @@
  
 ## Overview
  
-Cassandra is used to maintain billions of records.
+Cassandra is used to maintain billions of records by spreading them across many nodes.
  
-It won't add the data directly into the disk first. The write flow is:
+## Write Flow
  
-1. Commit Log (on disk, for durability) + Memtable (in RAM), written together
+A write is not saved straight into the data files on disk. It is recorded in two places at the same time:
+ 
+```
+Incoming Write
       |
-      v
-2. When the memtable is full, it is flushed to disk as an SSTable
+      +--> 1. Commit Log (on disk, used for crash recovery)
+      |
+      +--> 2. Memtable (in RAM, temporary storage)
+                  |
+                  v
+      3. When the memtable is full, it is flushed to disk as an SSTable
+```
  
-It basically stores the data in nodes. It creates multiple nodes and stores the data in a distributed way using a hashing method. **This is called PARTITION.**
+## Partitioning
  
-A group of nodes is handled by a **cluster**.
+Cassandra stores data across multiple nodes in a distributed way. The partition key is hashed to decide which node stores each piece of data. **This is called PARTITIONING.**
+ 
+## Cluster
+ 
+A group of nodes that work together is called a **cluster**.
  
 ## Commands to Run
  
@@ -40,6 +52,6 @@ docker exec -it cassandra-db cqlsh
 ```
 4. List keyspaces:
 ```
-cqlsh> desc keyspaces
+cqlsh> DESC KEYSPACES;
 ```
  
