@@ -15,15 +15,10 @@ Cassandra is used to maintain billions of records.
  
 It won't add the data directly into the disk first. The write flow is:
  
-```
-1. Commit Log
+1. Commit Log (on disk, for durability) + Memtable (in RAM), written together
       |
       v
-2. Memtable (acts as a temporary RAM)
-      |
-      v
-3. If it overflows, it is sent to Disk
-```
+2. When the memtable is full, it is flushed to disk as an SSTable
  
 It basically stores the data in nodes. It creates multiple nodes and stores the data in a distributed way using a hashing method. **This is called PARTITION.**
  
