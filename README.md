@@ -1,23 +1,50 @@
-Cassandra DB 
-dependency 
+# Cassandra DB
+ 
+## Dependency
+ 
+```xml
 <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-data-cassandra</artifactId>
-</dependency> 
-
-
-
-cassandra is used to maintain the billions of data 
-it won't add the data directly into the DISK 1st it will go 
-                    1.commit log
-                         |
-                         |
-                    2.memtable (acts as a temprary ram)
-                         |
-                         |
-                     3. if its overflow then it send it to DISk
-
-
-it bassically stores the data in nodes it will create a multiple node and stores the the data in distrubuted way by using hashing method  THIS IS CALLED PARTISSION
-
-the group of nodes is handled by clusters 
+</dependency>
+```
+ 
+## Overview
+ 
+Cassandra is used to maintain billions of records.
+ 
+It won't add the data directly into the disk first. The write flow is:
+ 
+```
+1. Commit Log
+      |
+      v
+2. Memtable (acts as a temporary RAM)
+      |
+      v
+3. If it overflows, it is sent to Disk
+```
+ 
+It basically stores the data in nodes. It creates multiple nodes and stores the data in a distributed way using a hashing method. **This is called PARTITION.**
+ 
+A group of nodes is handled by a **cluster**.
+ 
+## Commands to Run
+ 
+1. Start the container:
+```bash
+docker start cassandra-db
+```
+2. Check running containers:
+```bash
+docker ps
+```
+3. Open the CQL shell:
+```bash
+docker exec -it cassandra-db cqlsh
+```
+4. List keyspaces:
+```
+cqlsh> desc keyspaces
+```
+ 
