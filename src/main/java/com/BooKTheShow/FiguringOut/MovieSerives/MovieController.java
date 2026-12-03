@@ -9,11 +9,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.BooKTheShow.FiguringOut.MovieRepo.Movie;
 
-@RestController("/api/movies")
+@RestController
+@RequestMapping("/movieService")
 public class MovieController {
 
     private final MovieService service;
