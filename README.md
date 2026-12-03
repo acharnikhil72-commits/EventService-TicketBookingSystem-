@@ -76,7 +76,7 @@ spring:
   cassandra:
     contact-points: localhost:9042
     local-datacenter: datacenter1
-    keyspace-name: springboot_db
+    keyspace-name: cql_pratice
     schema-action: create_if_not_exists
 ```
  
